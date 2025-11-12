@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color:  #ec6ce1;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+        }
+
+        /* Main Container */
+        .timer-container {
+            width: 90%;
+            max-width: 900px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* Header Title */
+        .timer-header {
+            background-color: #4a0240; /* Red for Pomodoro energy */
+            color: white;
+            padding: 25px;
+            text-align: center;
+            font-size: 2em;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Main Content Area (Sidebar + Timer) */
+        .content-layout {
+            display: flex;
+            padding: 20px;
+        }
+
+        /* Time Slots Sidebar */
+        .time-slots-card {
+            flex: 0 0 200px; /* Fixed width sidebar */
+            margin-right: 20px;
+            padding: 20px 15px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            font-weight: 600;
+            color: #495057;
+        }
+        .time-slots-card h2 {
+            margin-top: 0;
+            font-size: 1.2em;
+            color: #f143bd;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+        }
+
+        /* Timer Controls Area */
+        .timer-controls {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Card Styling for Timer Elements */
+        .timer-card {
+            background-color: white;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Ongoing Timer Card (Highlighted) */
+        .ongoing-timer-card {
+            background-color: #fff0f0; /* Light red background */
+            font-size: 3em;
+            font-weight: 800;
+            color: #dc3545;
+            padding: 40px 20px;
+            border: 3px solid #dc3545;
+        }
+
+        /* Button Group Layout */
+        .button-group {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+        }
+
+        /* Button Styling */
+        .timer-button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.1s;
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .action-start {
+            background-color: #28a745; /* Green */
+            color: white;
+        }
+        .action-start:hover {
+            background-color: #218838;
+            transform: translateY(-1px);
+        }
+
+        .action-pause {
+            background-color: #ffc107; /* Yellow */
+            color: #333;
+        }
+        .action-pause:hover {
+            background-color: #e0a800;
+        }
+
+        .action-break {
+            background-color: #17a2b8; /* Cyan/Info */
+            color: white;
+        }
+        .action-break:hover {
+            background-color: #138496;
+        }
+
+        .action-cancel {
+            background-color: #6c757d; /* Gray/Secondary */
+            color: white;
+        }
+        .action-cancel:hover {
+            background-color: #5a6268;
+        }
+
+        .set-new-card {
+            background-color: #ff00ee; /* Blue */
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .set-new-card:hover {
+            background-color: #0056b3;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="timer-container">
+
+    <div class="timer-header">
+        POMODORO TIMER
+    </div>
+
+    <div class="content-layout">
+
+        <div class="time-slots-card">
+            <h2>Time Slots</h2>
+            <p>25 min focus</p>
+            <p>5 min break</p>
+            <p>Long break</p>
+        </div>
+
+        <div class="timer-controls">
+
+            <div class="timer-card ongoing-timer-card">
+                00:00
+            </div>
+
+            <div class="button-group">
+                <button class="timer-button action-pause">Pause</button>
+                <button class="timer-button action-break">Break</button>
+                <button class="timer-button action-cancel">Cancel</button>
+            </div>
+
+            <button class="timer-button action-start">Start</button>
+
+            <div class="timer-card set-new-card">
+                Set new timer
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<!-- START: Simple page linking script (added by assistant) -->
+<script>
+(function(){
+  if(window.__pages_linker_installed) return;
+  window.__pages_linker_installed = true;
+
+  const map = {
+    'home': 'client1.html',
+    'dashboard': 'client3.html',
+    'mood tracker': 'client4.html',
+    'mood': 'client4.html',
+    'task manager': 'client5.html',
+    'task': 'client5.html',
+    'schedule planner': 'client6.html',
+    'schedule': 'client6.html',
+    'pomodoro': 'client7.html',
+    'timer': 'client7.html',
+    'goal': 'client8.html',
+    'analysis': 'client9.html',
+    'profile': 'client10.html',
+    'profile settings': 'client10.html',
+    'sign in': 'client02.html',
+    'signin': 'client02.html',
+    'register': 'client02.html',
+    'create account': 'client02.html'
+  };
+
+  function attach(el, href){
+    if(!el) return;
+    // do not change anchors with a real href
+    if(el.tagName.toLowerCase() === 'a'){
+      const h = el.getAttribute('href');
+      if(h && h.trim() !== '#' && !h.startsWith('javascript:')) return;
+      el.setAttribute('href', href);
+      el.style.cursor = 'pointer';
+      return;
+    }
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', function(ev){
+      ev.preventDefault && ev.preventDefault();
+      location.href = href;
+    });
+  }
+
+  // 1) elements with explicit data-link attribute
+  document.querySelectorAll('[data-link]').forEach(function(el){
+    const v = el.getAttribute('data-link');
+    if(v) attach(el, v);
+  });
+
+  // 2) aside menu list items (common in provided pages)
+  document.querySelectorAll('aside .aside-menu li, .aside-menu li, .categories-aside, .goal-nav-bar span, .task-filters span').forEach(function(li){
+    const txt = (li.textContent || li.innerText || '').trim().toLowerCase();
+    for(const k in map){
+      if(txt === k || txt.indexOf(k) !== -1){
+        attach(li, map[k]);
+        break;
+      }
+    }
+  });
+
+  // 3) header buttons / .btn / button text matching
+  document.querySelectorAll('button, .btn, .timer-button').forEach(function(btn){
+    const txt = (btn.textContent || btn.innerText || '').trim().toLowerCase();
+    for(const k in map){
+      if(txt === k || txt.indexOf(k) !== -1){
+        attach(btn, map[k]);
+        break;
+      }
+    }
+  });
+
+  // 4) all anchors by text if they are empty or '#'
+  document.querySelectorAll('a').forEach(function(a){
+    const txt = (a.textContent || a.innerText || '').trim().toLowerCase();
+    if(!txt) return;
+    for(const k in map){
+      if((txt === k || txt.indexOf(k) !== -1) ){
+        const h = a.getAttribute('href');
+        if(!h || h === '#') a.setAttribute('href', map[k]);
+        break;
+      }
+    }
+  });
+
+  // small visual hint without changing layout
+  const style = document.createElement('style');
+  style.textContent = '.aside-menu li, .btn, button, .task-card, .goal-card { cursor: pointer; }';
+  document.head && document.head.appendChild(style);
+
+})();
+</script>
+<!-- END: Simple page linking script -->
+</body>
+</html>

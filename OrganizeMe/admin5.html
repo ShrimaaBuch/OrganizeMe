@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Portal - Content Management</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <style>
+    :root{ --bs-purple-dark:#5e35b1; --bs-purple-medium:#7e57c2; }
+    .text-purple-dark{ color:var(--bs-purple-dark); }
+    .sidebar { width:250px; height:100vh; position:fixed; top:0; left:0; padding-top:56px; border-right:1px solid #e9ecef; background:#fff; }
+    .main-content { margin-left:250px; padding-top:56px; min-height:100vh; }
+    .content-aside { background:#f8f9fa; border-right:1px solid #dee2e6; min-height:450px; padding:16px; }
+    @media (max-width:991.98px){ .sidebar{ transform:translateX(-100%);} .sidebar.show{ transform:translateX(0);} .main-content{ margin-left:0; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top border-bottom">
+    <div class="container-fluid">
+      <button class="btn btn-outline-dark d-lg-none me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas">MENU</button>
+      <a class="navbar-brand text-purple-dark" href="#">Admin Portal</a>
+      <div class="ms-auto">
+        <div class="dropdown">
+          <button class="btn btn-outline-dark dropdown-toggle" type="button" data-bs-toggle="dropdown">Admin User</button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="admin6.html">Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="admin1.html">Log Out</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="d-none d-lg-block sidebar">
+    <ul class="nav flex-column pt-3 px-2">
+      <li class="nav-item"><a class="nav-link" href="admin2.html">Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link" href="admin3.html">User Management</a></li>
+      <li class="nav-item"><a class="nav-link" href="admin4.html">Analytics & Reports</a></li>
+      <li class="nav-item"><a class="nav-link active bg-purple-medium text-white mx-2" href="admin5.html">Content Management</a></li>
+      <li class="nav-item"><a class="nav-link" href="admin6.html">Profile Settings</a></li>
+      <li class="nav-item mt-3"><a class="nav-link text-danger" href="admin1.html">Logout</a></li>
+    </ul>
+  </div>
+
+  <div class="offcanvas offcanvas-start bg-white" tabindex="-1" id="sidebarOffcanvas">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title">Admin Menu</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="nav flex-column">
+        <li><a class="nav-link" href="admin2.html">Dashboard</a></li>
+        <li><a class="nav-link" href="admin3.html">User Management</a></li>
+        <li><a class="nav-link" href="admin4.html">Analytics</a></li>
+        <li><a class="nav-link active" href="admin5.html">Content</a></li>
+        <li><a class="nav-link" href="admin6.html">Profile</a></li>
+        <li class="mt-3"><a class="nav-link text-danger" href="admin1.html">Logout</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main class="main-content p-4">
+    <h1 class="mb-3">Content Management</h1>
+    <p class="lead">Manage posts, messages and site content.</p>
+
+    <div class="card border-0 mb-4">
+      <div class="card-body p-0">
+        <div class="row g-0">
+          <div class="col-lg-3 col-md-4 p-3">
+            <div class="content-aside">
+              <h5 class="text-purple-dark mb-3">Content Types</h5>
+              <div class="list-group list-group-flush small">
+                <a class="list-group-item list-group-item-action" href="#">User Posts</a>
+                <a class="list-group-item list-group-item-action" href="#">Quotes</a>
+                <a class="list-group-item list-group-item-action" href="#">System Messages</a>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 mt-3">
+              <button class="btn btn-outline-dark" onclick="alert('Upload (simulate)')">Upload</button>
+              <button class="btn btn-danger" onclick="alert('Delete selected (simulate)')">Delete</button>
+              <button class="btn btn-outline-dark" onclick="alert('Save as draft (simulate)')">Draft</button>
+            </div>
+          </div>
+
+          <div class="col-lg-9 col-md-8 p-3">
+            <div class="row g-3">
+              <div class="col-12">
+                <div class="card border-0 bg-light">
+                  <div class="card-body">
+                    <h6 class="card-title text-purple-dark">Add/Edit Content</h6>
+                    <p class="text-muted small">Form and editor area (placeholder)</p>
+                    <div style="height:100px" id="addContentPlaceholder">[editor placeholder]</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="card border-0 bg-light">
+                  <div class="card-body">
+                    <h6 class="card-title text-purple-dark">Content List</h6>
+                    <p class="text-muted small">Recent items below</p>
+                    <div style="height:120px" id="contentListPlaceholder">[content list placeholder]</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="card border-0 bg-light">
+                  <div class="card-body">
+                    <h6 class="card-title text-purple-dark">Content Preview</h6>
+                    <p class="text-muted small">Preview selected content here</p>
+                    <div style="height:150px" id="contentPreviewPlaceholder">[preview placeholder]</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-4 pt-3 border-top bg-light py-2">
+      <div class="col-12 d-flex justify-content-center text-muted small">Total Content Items: <strong id="totalContent">—</strong></div>
+    </div>
+
+    <div class="row pt-3">
+      <div class="col-12 text-center text-muted small">
+        <p class="mb-1">&copy; OrganizeMe</p>
+        <p class="mb-0">Last Update: <span id="lastUpdateContent">—</span></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('totalContent').textContent = (1234).toLocaleString();
+    document.getElementById('lastUpdateContent').textContent = new Date().toLocaleString();
+
+    // mark active link
+    (function markActive(){
+      const current = location.pathname.split('/').pop() || 'admin5.html';
+      document.querySelectorAll('.sidebar .nav-link, .offcanvas-body .nav-link').forEach(a=>{
+        if(a.getAttribute('href') === current) a.classList.add('active');
+      });
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

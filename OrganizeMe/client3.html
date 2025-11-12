@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Dashboard </title>
+
+    <style>
+        :root {
+            --header-bg: #8a09b1;
+            --aside-bg: #7f4690;
+            --footer-bg: #640c71;
+            --card-bg: #8a09b1;
+            --text-light: white;
+            --text-dark: #111;
+            --page-bg: rgb(241, 187, 241);
+            --shadow-color: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--page-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column; 
+            color: var(--text-dark);
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #8a09b1;  
+            color: white;
+            padding: 30px 50px;
+            font-family: Arial, sans-serif;
+            text-align: center; 
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .image {
+            border-radius: 50%;
+        }
+
+        .site-title h1 { 
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--text-light);
+            background-color: transparent;
+        }
+
+        .main-content-wrapper {
+            display: flex;
+            flex: 1;
+            padding: 20px;
+        }
+
+        .aside {
+            background-color: var(--aside-bg); 
+            width: 200px;
+            padding: 15px;
+            margin-right: 20px;
+            flex-shrink: 0; 
+            border: 1px solid var(--text-light);
+        }
+        
+        .aside-menu ul {
+            list-style: none;
+            padding: 0;
+            line-height: 1.8;
+            font-size: 0.95em;
+        }
+        
+        .aside-menu li {
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .main-area {
+            flex-grow: 1; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dashboard-card {
+            background-color: var(--card-bg);
+            color: var(--text-light);
+            border: none;
+            border-radius: 12px; 
+            box-shadow: 0 4px 8px var(--shadow-color);
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .welcome-card {
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+
+        .upcoming-task-card {
+            font-size: 1.2em;
+
+        }
+        
+        .progress-container {
+            width: 100%;
+            max-width: 600px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+            height: 30px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: #4CAF50;
+            text-align: center;
+            line-height: 30px;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            transition: width 0.5s ease-in-out;
+            background-image: linear-gradient(to top, #4CAF50, #6cbf6c);
+        }
+
+        footer {
+            background: #640c71;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 30px;
+        }
+
+        footer p, .footer-links {
+            color: var(--text-light);
+        }
+        
+        .footer-links span {
+             color: var(--text-light);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <img class="image" src="logo.png" alt="logo" width="200" height="200">
+        <div class="logo"><h1>OrganizeMe</h1></div>
+    
+    </header>
+
+    <div class="main-content-wrapper">
+        <aside class="aside">
+            <div class="aside-menu">
+                <ul>
+                    <li>Home</li>
+                    <li>Dashboard</li>
+                    <li>Mood Tracker</li>
+                    <li>Task Manager</li>
+                    <li>Schedule Planner</li>
+                    <li>Goal</li>
+                    <li>Analysis</li>
+                    <li>Profile Settings</li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <div class="dashboard-card welcome-card">
+                Welcome, UserName
+            </div>
+            <div class="dashboard-card upcoming-task-card">
+                <div class="row">
+          <div class="card small">
+            <h4>Tasks</h4>
+            <div class="kv">12 total • 3 due today</div>
+          </div>
+            </div>
+            <div class="dashboard-card progress-bar-card">
+                <div class="progress-container">
+                    <div class="progress-bar" style="width: 75%;">
+                        75%
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; OrganizeMe</p>
+        <div class="footer-links">
+            <span>copyrights</span> | <span>Help</span>
+        </div>
+    </footer>
+
+<!-- START: Simple page linking script (added by assistant) -->
+<script>
+(function(){
+  if(window.__pages_linker_installed) return;
+  window.__pages_linker_installed = true;
+
+  const map = {
+    'home': 'client1.html',
+    'dashboard': 'client3.html',
+    'mood tracker': 'client4.html',
+    'mood': 'client4.html',
+    'task manager': 'client5.html',
+    'task': 'client5.html',
+    'schedule planner': 'client6.html',
+    'schedule': 'client6.html',
+    'pomodoro': 'client7.html',
+    'timer': 'client7.html',
+    'goal': 'client8.html',
+    'analysis': 'client9.html',
+    'profile': 'client10.html',
+    'profile settings': 'client10.html',
+    'sign in': 'client02.html',
+    'signin': 'client02.html',
+    'register': 'client02.html',
+    'create account': 'client02.html'
+  };
+
+  function attach(el, href){
+    if(!el) return;
+    // do not change anchors with a real href
+    if(el.tagName.toLowerCase() === 'a'){
+      const h = el.getAttribute('href');
+      if(h && h.trim() !== '#' && !h.startsWith('javascript:')) return;
+      el.setAttribute('href', href);
+      el.style.cursor = 'pointer';
+      return;
+    }
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', function(ev){
+      ev.preventDefault && ev.preventDefault();
+      location.href = href;
+    });
+  }
+
+  // 1) elements with explicit data-link attribute
+  document.querySelectorAll('[data-link]').forEach(function(el){
+    const v = el.getAttribute('data-link');
+    if(v) attach(el, v);
+  });
+
+  // 2) aside menu list items (common in provided pages)
+  document.querySelectorAll('aside .aside-menu li, .aside-menu li, .categories-aside, .goal-nav-bar span, .task-filters span').forEach(function(li){
+    const txt = (li.textContent || li.innerText || '').trim().toLowerCase();
+    for(const k in map){
+      if(txt === k || txt.indexOf(k) !== -1){
+        attach(li, map[k]);
+        break;
+      }
+    }
+  });
+
+  // 3) header buttons / .btn / button text matching
+  document.querySelectorAll('button, .btn, .timer-button').forEach(function(btn){
+    const txt = (btn.textContent || btn.innerText || '').trim().toLowerCase();
+    for(const k in map){
+      if(txt === k || txt.indexOf(k) !== -1){
+        attach(btn, map[k]);
+        break;
+      }
+    }
+  });
+
+  // 4) all anchors by text if they are empty or '#'
+  document.querySelectorAll('a').forEach(function(a){
+    const txt = (a.textContent || a.innerText || '').trim().toLowerCase();
+    if(!txt) return;
+    for(const k in map){
+      if((txt === k || txt.indexOf(k) !== -1) ){
+        const h = a.getAttribute('href');
+        if(!h || h === '#') a.setAttribute('href', map[k]);
+        break;
+      }
+    }
+  });
+
+  // small visual hint without changing layout
+  const style = document.createElement('style');
+  style.textContent = '.aside-menu li, .btn, button, .task-card, .goal-card { cursor: pointer; }';
+  document.head && document.head.appendChild(style);
+
+})();
+</script>
+<!-- END: Simple page linking script -->
+</body>
+</html>

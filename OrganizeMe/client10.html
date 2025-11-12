@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Settings - OrganizeMe</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        /* Main Container for the entire page content */
+        .page-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header and Title */
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2em;
+        }
+
+        /* Profile Layout Container */
+        .profile-content-container {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start; /* Aligns items to the top */
+        }
+
+        /* Profile Photo Container (Circle) */
+        .profile-photo-container {
+            flex-shrink: 0; /* Prevents the photo from shrinking */
+            width: 150px;
+            height: 150px;
+            background-color: #ddd;
+            border-radius: 50%; /* Makes it a circle */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #666;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border: 5px solid #fff; /* White border for emphasis */
+            outline: 1px solid #ccc; /* Subtle outline */
+        }
+
+        /* Details Container */
+        .details-container {
+            flex-grow: 1; /* Allows details to take up remaining space */
+        }
+
+        /* Input Cards */
+        .info-card {
+            background-color: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-card label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .info-card input[type="text"],
+        .info-card input[type="email"],
+        .info-card input[type="password"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 1em;
+        }
+
+        /* Buttons Container */
+        .buttons-container {
+            display: flex;
+            justify-content: flex-end; /* Pushes buttons to the right, aligning with the details */
+            gap: 15px;
+            padding-top: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-edit {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-save {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background-color: #1e7e34;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        <div class="header">
+            <h1>Profile Settings</h1>
+        </div>
+
+        <div class="profile-content-container">
+
+            <div class="profile-photo-container">
+                Profile Photo
+            </div>
+
+            <div class="details-container">
+                <div class="info-card">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" >
+                </div>
+                <div class="info-card">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName">
+                </div>
+                <div class="info-card">
+                    <label for="email">Email</label>
+                    <input type="email" id="email">
+                </div>
+                <div class="info-card">
+                    <label for="password">Password</label>
+                    <input type="password" id="password">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="buttons-container">
+            <button class="btn btn-edit">Edit</button>
+            <button class="btn btn-save">Save</button>
+        </div>
+    </div>
+
+
+<!-- START: Simple page linking script (added by assistant) -->
+<script>
+(function(){
+  if(window.__pages_linker_installed) return;
+  window.__pages_linker_installed = true;
+
+  const map = {
+    'home': 'client1.html',
+    'dashboard': 'client3.html',
+    'mood tracker': 'client4.html',
+    'mood': 'client4.html',
+    'task manager': 'client5.html',
+    'task': 'client5.html',
+    'schedule planner': 'client6.html',
+    'schedule': 'client6.html',
+    'pomodoro': 'client7.html',
+    'timer': 'client7.html',
+    'goal': 'client8.html',
+    'analysis': 'client9.html',
+    'profile': 'client10.html',
+    'profile settings': 'client10.html',
+    'sign in': 'client02.html',
+    'signin': 'client02.html',
+    'register': 'client02.html',
+    'create account': 'client02.html'
+  };
+
+  function attach(el, href){
+    if(!el) return;
+    // do not change anchors with a real href
+    if(el.tagName.toLowerCase() === 'a'){
+      const h = el.getAttribute('href');
+      if(h && h.trim() !== '#' && !h.startsWith('javascript:')) return;
+      el.setAttribute('href', href);
+      el.style.cursor = 'pointer';
+      return;
+    }
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', function(ev){
+      ev.preventDefault && ev.preventDefault();
+      location.href = href;
+    });
+  }
+
+  // 1) elements with explicit data-link attribute
+  document.querySelectorAll('[data-link]').forEach(function(el){
+    const v = el.getAttribute('data-link');
+    if(v) attach(el, v);
+  });
+
+  // 2) aside menu list items (common in provided pages)
+  document.querySelectorAll('aside .aside-menu li, .aside-menu li, .categories-aside, .goal-nav-bar span, .task-filters span').forEach(function(li){
+    const txt = (li.textContent || li.innerText || '').trim().toLowerCase();
+    for(const k in map){
+      if(txt === k || txt.indexOf(k) !== -1){
+        attach(li, map[k]);
+        break;
+      }
+    }
+  });
+
+  // 3) header buttons / .btn / button text matching
+  document.querySelectorAll('button, .btn, .timer-button').forEach(function(btn){
+    const txt = (btn.textContent || btn.innerText || '').trim().toLowerCase();
+    for(const k in map){
+      if(txt === k || txt.indexOf(k) !== -1){
+        attach(btn, map[k]);
+        break;
+      }
+    }
+  });
+
+  // 4) all anchors by text if they are empty or '#'
+  document.querySelectorAll('a').forEach(function(a){
+    const txt = (a.textContent || a.innerText || '').trim().toLowerCase();
+    if(!txt) return;
+    for(const k in map){
+      if((txt === k || txt.indexOf(k) !== -1) ){
+        const h = a.getAttribute('href');
+        if(!h || h === '#') a.setAttribute('href', map[k]);
+        break;
+      }
+    }
+  });
+
+  // small visual hint without changing layout
+  const style = document.createElement('style');
+  style.textContent = '.aside-menu li, .btn, button, .task-card, .goal-card { cursor: pointer; }';
+  document.head && document.head.appendChild(style);
+
+})();
+</script>
+<!-- END: Simple page linking script -->
+</body>
+</html>

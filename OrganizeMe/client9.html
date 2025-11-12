@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrganizeMe Analysis (Fig 1.9)</title>
+    <style>
+        /* Base styles - Using a distinct color palette similar to your example's vibrancy */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #e6e0ff; /* Light lavender background */
+        }
+
+        /* --- Main Layout Container --- */
+        .analysis-container {
+            max-width: 1000px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        /* --- Header (ANALYSIS) --- */
+        .header {
+            text-align: center;
+            padding: 30px 50px;
+            background-color: #4b0082; /* Deep violet header */
+            color: white;
+            font-size: 1.8em;
+            font-weight: bold;
+            letter-spacing: 2px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Main Content Area Layout (Flexbox) --- */
+        .content-area {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 20px;
+            min-height: 400px; /* Ensure content blocks have height */
+        }
+
+        /* --- Analysis Card Styling --- */
+        .analysis-card {
+            background-color: #f7f7f7;
+            border: 2px solid #ccc; /* Mimics the strong borders in the wireframe */
+            border-radius: 8px;
+            padding: 20px 10px;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #343a40;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            
+            display: flex;
+            flex-direction: column;
+            /* Changed from center to space-around for chart spacing */
+            justify-content: space-around; 
+            align-items: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .analysis-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Widths based on Fig 1.9 proportions: Task Analysis is largest (50%), Mood is 30%, Goal is 20% */
+        .mood-analysis {
+            flex-basis: 30%;
+            background-color: #ffccff; /* Light pink/purple tint */
+        }
+
+        .task-analysis {
+            flex-basis: 50%;
+            background-color: #ccf2ff; /* Light blue tint */
+        }
+
+        .goal-analysis {
+            flex-basis: 20%;
+            background-color: #d1ffb3; /* Light green tint */
+            line-height: 1.5;
+        }
+
+        /* ========================================
+        PIE CHART STYLES FOR TASK ANALYSIS 
+        ========================================
+        */
+        .pie-chart-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            /* Using conic-gradient to draw the pie chart (70% Completed, 20% Pending, 10% Overdue) */
+            background: conic-gradient(
+                #28a745 0deg 252deg, /* Completed (70%): 360 * 0.7 = 252 */
+                #ffc107 252deg 324deg, /* Pending (20%): 360 * 0.2 = 72. 252 + 72 = 324 */
+                #dc3545 324deg 360deg  /* Overdue (10%): 360 * 0.1 = 36. 324 + 36 = 360 */
+            );
+            margin: 15px auto 10px auto;
+            border: 5px solid #fff; /* White border to separate segments */
+        }
+
+        .chart-legend {
+            font-size: 0.8em;
+            text-align: left;
+            width: 90%;
+            margin-top: 10px;
+            padding-left: 20px;
+            box-sizing: border-box;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            font-weight: normal;
+            color: #555;
+        }
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            margin-right: 8px;
+            border-radius: 3px;
+        }
+        
+        /* --- Quote Section (Footer) --- */
+        .quote-section {
+            background-color: #640c71; /* Using a dark color from your example's footer */
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            font-style: italic;
+            font-weight: bolder;
+            font-size: 1.2em;
+            font-weight: 500;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="analysis-container">
+
+    <div class="header">
+        ANALYSIS
+    </div>
+
+    <div class="content-area">
+        <div class="analysis-card mood-analysis">
+            Mood Analysis
+            <p style="font-size: 0.9em; margin-top: 10px; font-weight: normal; color: #a000a0;"></p>
+        </div>
+        
+        <div class="analysis-card task-analysis">
+            Task Analysis
+
+            <div class="pie-chart-container">
+                </div>
+            
+            <div class="chart-legend">
+                <div class="legend-item"><div class="legend-color" style="background-color: #28a745;"></div> Completed (70%)</div>
+                <div class="legend-item"><div class="legend-color" style="background-color: #ffc107;"></div> Pending (20%)</div>
+                <div class="legend-item"><div class="legend-color" style="background-color: #dc3545;"></div> Overdue (10%)</div>
+            </div>
+        </div>
+        
+        <div class="analysis-card goal-analysis">
+            Goal <br> Analysis
+            <p style="font-size: 0.9em; margin-top: 10px; font-weight: normal; color: #4aa02c;"></p>
+        </div>
+    </div>
+
+    <div class="quote-section">
+        <blockquote>Man is made by his belief. As he believes so he is. 
+            <figcaption> Bhagavad Gita</figcaption> 
+        </blockquote>
+    </div>
+
+</div>
+
+
+<!-- START: Simple page linking script (added by assistant) -->
+<script>
+(function(){
+  if(window.__pages_linker_installed) return;
+  window.__pages_linker_installed = true;
+
+  const map = {
+    'home': 'client1.html',
+    'dashboard': 'client3.html',
+    'mood tracker': 'client4.html',
+    'mood': 'client4.html',
+    'task manager': 'client5.html',
+    'task': 'client5.html',
+    'schedule planner': 'client6.html',
+    'schedule': 'client6.html',
+    'pomodoro': 'client7.html',
+    'timer': 'client7.html',
+    'goal': 'client8.html',
+    'analysis': 'client9.html',
+    'profile': 'client10.html',
+    'profile settings': 'client10.html',
+    'sign in': 'client02.html',
+    'signin': 'client02.html',
+    'register': 'client02.html',
+    'create account': 'client02.html'
+  };
+
+  function attach(el, href){
+    if(!el) return;
+    // do not change anchors with a real href
+    if(el.tagName.toLowerCase() === 'a'){
+      const h = el.getAttribute('href');
+      if(h && h.trim() !== '#' && !h.startsWith('javascript:')) return;
+      el.setAttribute('href', href);
+      el.style.cursor = 'pointer';
+      return;
+    }
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', function(ev){
+      ev.preventDefault && ev.preventDefault();
+      location.href = href;
+    });
+  }
+
+  // 1) elements with explicit data-link attribute
+  document.querySelectorAll('[data-link]').forEach(function(el){
+    const v = el.getAttribute('data-link');
+    if(v) attach(el, v);
+  });
+
+  // 2) aside menu list items (common in provided pages)
+  document.querySelectorAll('aside .aside-menu li, .aside-menu li, .categories-aside, .goal-nav-bar span, .task-filters span').forEach(function(li){
+    const txt = (li.textContent || li.innerText || '').trim().toLowerCase();
+    for(const k in map){
+      if(txt === k || txt.indexOf(k) !== -1){
+        attach(li, map[k]);
+        break;
+      }
+    }
+  });
+
+  // 3) header buttons / .btn / button text matching
+  document.querySelectorAll('button, .btn, .timer-button').forEach(function(btn){
+    const txt = (btn.textContent || btn.innerText || '').trim().toLowerCase();
+    for(const k in map){
+      if(txt === k || txt.indexOf(k) !== -1){
+        attach(btn, map[k]);
+        break;
+      }
+    }
+  });
+
+  // 4) all anchors by text if they are empty or '#'
+  document.querySelectorAll('a').forEach(function(a){
+    const txt = (a.textContent || a.innerText || '').trim().toLowerCase();
+    if(!txt) return;
+    for(const k in map){
+      if((txt === k || txt.indexOf(k) !== -1) ){
+        const h = a.getAttribute('href');
+        if(!h || h === '#') a.setAttribute('href', map[k]);
+        break;
+      }
+    }
+  });
+
+  // small visual hint without changing layout
+  const style = document.createElement('style');
+  style.textContent = '.aside-menu li, .btn, button, .task-card, .goal-card { cursor: pointer; }';
+  document.head && document.head.appendChild(style);
+
+})();
+</script>
+<!-- END: Simple page linking script -->
+</body>
+</html>

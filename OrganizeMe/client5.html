@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrganizeMe Task Manager</title>
+    <style>
+        /* Base styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ec6ce1;
+        }
+
+        /* --- Main Layout Container --- */
+        .task-manager-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: #af2ea0;
+            border-radius: 8px;
+           
+        }
+
+       
+        .header {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #8a09b1;  
+            color: white;
+            padding: 30px 50px;
+            font-family: Arial, sans-serif;
+            text-align: center; 
+        }
+        .header h1 {
+            color:white;
+            margin-bottom: 5px;
+            font-size: 24px;
+        }
+         .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        .image {
+            border-radius: 50%;
+        }
+        .task-filters {
+          color: white;
+            font-size: 14px;
+        }
+        .task-filters span {
+            padding: 0 8px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .task-filters span:hover {
+            color: #007bff; /* Highlight on hover */
+        }
+        .checklist {
+    list-style: none; /* Remove the default bullet points */
+    padding-left: 0; /* Remove default padding for lists */
+    font-family: Arial, sans-serif;
+    max-width: 300px;
+    margin: 20px auto; /* Center the list on the page */
+  }
+  .checklist li {
+    margin: 8px 0; /* Vertical space between items */
+    padding-left: 30px; /* Space for the custom checkbox/checkmark */
+    position: relative; /* Needed to position the pseudo-element */
+    line-height: 1.5;
+  }
+
+  /* Create the custom "checkbox" or "checkmark" using the ::before pseudo-element */
+  .checklist li::before {
+    content: '\2713'; /* Unicode for a bold checkmark (✔) */
+    /* Alternatively, use a square: content: '\25A1'; */
+    
+    color: green; /* Color of the checkmark */
+    font-size: 1.2em;
+    font-weight: bold;
+    position: absolute;
+    left: 0; /* Align it to the left of the list item */
+    top: 0;
+  }
+
+  /* Optional: Style for a "completed" item (requires adding the 'completed' class to the <li>) */
+  .checklist li.completed {
+    color: #888; /* Dim the text for completed items */
+    text-decoration: line-through; /* Strikethrough the text */
+  }
+
+  .checklist li.completed::before {
+    color: #ccc; /* Dim the checkmark color */
+  }
+        /* --- Content Area Layout (Flexbox) --- */
+        .content-area {
+            display: flex;
+            min-height: 500px; /* Set a minimum height for visual structure */
+        }
+
+        /* --- Categories Sidebar --- */
+        .categories-aside {
+            flex: 0 0 200px; /* Fixed width sidebar */
+            padding: 20px;
+            background-color: #e9ecef;
+            border-right: 1px solid #ddd;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        /* --- Main Task Cards Grid --- */
+        .task-main {
+            flex-grow: 1;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            align-content: start; /* Align cards to the top */
+        }
+
+        /* --- Card Styling --- */
+        .task-card {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Footer Styling --- */
+      footer {
+            background: #640c71;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="task-manager-container">
+
+    <div class="header">
+         <img class="image" src="logo.png" alt="logo" width="200" height="200">
+        <h1>TASK MANAGER</h1>
+        <div class="task-filters">
+            <span>All Tasks</span> | <span>Overdue</span> | <span>Pending</span> | <span>Completed Tasks</span>
+        </div>
+    </div>
+
+    <div class="content-area">
+        
+        <div class="categories-aside">
+            Catagories
+        </div>
+
+        <div class="task-main">
+            <div class="task-card">
+                Add New Task
+            </div>
+            
+            <div class="task-card">
+               <h1>My To-Do Checklist</h1>
+              <ul class="checklist">
+              <li>Task 1 </li>
+              <li class="completed">Task 2</li>
+              <li>Task 3</li>
+               <li>Task 4</li>
+               <li class="completed">Task 5</li>
+               </ul>
+               </div>
+
+            <div class="task-card">
+                Priority List
+            </div>
+            
+        </div>
+    </div>
+     <footer class="footer">
+        &copy; OrganizeMe
+    </footer>
+
+</div>
+
+
+<!-- START: Simple page linking script (added by assistant) -->
+<script>
+(function(){
+  if(window.__pages_linker_installed) return;
+  window.__pages_linker_installed = true;
+
+  const map = {
+    'home': 'client1.html',
+    'dashboard': 'client3.html',
+    'mood tracker': 'client4.html',
+    'mood': 'client4.html',
+    'task manager': 'client5.html',
+    'task': 'client5.html',
+    'schedule planner': 'client6.html',
+    'schedule': 'client6.html',
+    'pomodoro': 'client7.html',
+    'timer': 'client7.html',
+    'goal': 'client8.html',
+    'analysis': 'client9.html',
+    'profile': 'client10.html',
+    'profile settings': 'client10.html',
+    'sign in': 'client02.html',
+    'signin': 'client02.html',
+    'register': 'client02.html',
+    'create account': 'client02.html'
+  };
+
+  function attach(el, href){
+    if(!el) return;
+    // do not change anchors with a real href
+    if(el.tagName.toLowerCase() === 'a'){
+      const h = el.getAttribute('href');
+      if(h && h.trim() !== '#' && !h.startsWith('javascript:')) return;
+      el.setAttribute('href', href);
+      el.style.cursor = 'pointer';
+      return;
+    }
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', function(ev){
+      ev.preventDefault && ev.preventDefault();
+      location.href = href;
+    });
+  }
+
+  // 1) elements with explicit data-link attribute
+  document.querySelectorAll('[data-link]').forEach(function(el){
+    const v = el.getAttribute('data-link');
+    if(v) attach(el, v);
+  });
+
+  // 2) aside menu list items (common in provided pages)
+  document.querySelectorAll('aside .aside-menu li, .aside-menu li, .categories-aside, .goal-nav-bar span, .task-filters span').forEach(function(li){
+    const txt = (li.textContent || li.innerText || '').trim().toLowerCase();
+    for(const k in map){
+      if(txt === k || txt.indexOf(k) !== -1){
+        attach(li, map[k]);
+        break;
+      }
+    }
+  });
+
+  // 3) header buttons / .btn / button text matching
+  document.querySelectorAll('button, .btn, .timer-button').forEach(function(btn){
+    const txt = (btn.textContent || btn.innerText || '').trim().toLowerCase();
+    for(const k in map){
+      if(txt === k || txt.indexOf(k) !== -1){
+        attach(btn, map[k]);
+        break;
+      }
+    }
+  });
+
+  // 4) all anchors by text if they are empty or '#'
+  document.querySelectorAll('a').forEach(function(a){
+    const txt = (a.textContent || a.innerText || '').trim().toLowerCase();
+    if(!txt) return;
+    for(const k in map){
+      if((txt === k || txt.indexOf(k) !== -1) ){
+        const h = a.getAttribute('href');
+        if(!h || h === '#') a.setAttribute('href', map[k]);
+        break;
+      }
+    }
+  });
+
+  // small visual hint without changing layout
+  const style = document.createElement('style');
+  style.textContent = '.aside-menu li, .btn, button, .task-card, .goal-card { cursor: pointer; }';
+  document.head && document.head.appendChild(style);
+
+})();
+</script>
+<!-- END: Simple page linking script -->
+</body>
+</html>

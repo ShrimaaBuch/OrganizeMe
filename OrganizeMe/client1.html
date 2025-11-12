@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Client Dashboard</title>
+
+    <style>
+        /* ---------------------------------- */
+        /* COLOR VARIABLES (Your custom palette) */
+        /* ---------------------------------- */
+        :root {
+            --header-bg: #8a09b1; 	 	 /* Dark Purple */
+            --aside-bg: #7f4690; 	 	 /* Medium Purple */
+            --footer-bg: #640c71; 	 	 /* Deep Purple */
+            --card-bg: #8a09b1; 	 	 /* Card background color */
+            
+            --text-light: white; 	 	 /* White text for dark backgrounds */
+            --text-dark: #111; 	 	 	 /* Dark text for white background */
+            --page-bg: rgb(241, 187, 241); /* Light Pink Page Background */
+            --shadow-color: rgba(0, 0, 0, 0.15); /* Soft shadow */
+            --progress-bar-color: #4CAF50; /* Green for progress bar */
+        }
+
+        /* Global reset and border box model */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--page-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column; 
+            color: var(--text-dark); /* Default text color for the page body */
+        }
+
+        /* Elements inside header/aside/content are styled to override the body's text color */
+        
+        /* ---------------------------------- */
+        /* HEADER STYLES */
+        /* ---------------------------------- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--header-bg);  
+            color: var(--text-light);
+            padding: 30px 50px;
+            font-family: Arial, sans-serif;
+            text-align: center; 
+        }
+
+        .logo {
+            font-size: 1.8em;
+      font-weight: bold;
+      text-align: center;
+      letter-spacing: 1px;
+        }
+        .image{
+            border-radius:80%;
+           
+        }
+        .site-title h1 { 
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--text-light);
+            background-color: transparent;
+        }
+        
+        /* Button Styles for Header */
+        .btn {
+            background-color: var(--text-light); /* White background */
+            color: var(--header-bg); /* Dark Purple text */
+            border: none;
+            padding: 10px 20px;
+            margin-left: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #c9c9c9; /* Slightly darker white on hover */
+            color: var(--header-bg);
+        }
+
+        /* ---------------------------------- */
+        /* MAIN CONTENT LAYOUT */
+        /* ---------------------------------- */
+        .main-content-wrapper {
+            display: flex;
+            flex: 1;
+            padding: 20px;
+        }
+
+        /* ASIDE STYLES */
+        .aside {
+            background-color: var(--aside-bg); 
+            width: 200px;
+            padding: 15px;
+            margin-right: 20px;
+            flex-shrink: 0; 
+            border: 1px solid var(--text-light); /* Added a border */
+            border-radius: 8px; /* Added slight border radius */
+        }
+        
+        .aside-menu ul {
+            list-style: none;
+            padding: 0;
+            line-height: 1.8;
+            font-size: 0.95em;
+        }
+        
+        .aside-menu li {
+            cursor: pointer;
+            color: var(--text-light);
+            padding: 5px 0;
+        }
+        .aside-menu li:hover {
+            text-decoration: underline;
+        }
+
+        /* MAIN AREA STYLES (Right Column) */
+        .main-area {
+            flex-grow: 1; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ---------------------------------- */
+        /* CARD STYLES */
+        /* ---------------------------------- */
+        .dashboard-card {
+            background-color: var(--card-bg); /* Dark Purple Card BG */
+            color: var(--text-light);
+            
+            /* Card Look: Soft corners and shadow */
+            border: none;
+            border-radius: 12px; 
+            box-shadow: 0 4px 8px var(--shadow-color);
+            
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .welcome-card {
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+
+        .upcoming-task-card {
+            font-size: 1.2em;
+        }
+        
+        .progress-bar-card {
+            font-size: 1.2em;
+        }
+
+        /* ---------------------------------- */
+        /* PROGRESS BAR STYLES (NEW CODE) */
+        /* ---------------------------------- */
+        .progress-bar-container {
+            width: 80%; /* Width relative to the card */
+            background-color: rgba(255, 255, 255, 0.3); /* Light background for the track */
+            border-radius: 10px;
+            margin: 15px auto 0; /* Center it below the text */
+            height: 25px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 75%; /* Set the actual progress percentage (e.g., 75%) */
+            background-color: var(--progress-bar-color); /* Green fill */
+            border-radius: 10px 0 0 10px; /* Rounded corners on the left side */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: width 0.5s ease;
+            font-weight: bold;
+            font-size: 0.8em;
+            color: var(--text-dark); /* Dark text for the percentage number */
+        }
+
+
+        /* ---------------------------------- */
+        /* FOOTER STYLES */
+        /* ---------------------------------- */
+        footer {
+            background: var(--footer-bg);
+            color: var(--text-light);
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 30px;
+        } 	
+        footer p, .footer-links {
+            color: var(--text-light);
+        }
+        
+        .footer-links span {
+            color: var(--text-light);
+            cursor: pointer;
+        }
+        .footer-links span:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <img class="image" src="logo.png" alt="OrganizeMe Logo" width="300" height="300">
+        <div class="logo"><h1>OrganizeMe</h1></div>
+        <div class="buttons">
+            <button class="btn">Sign In</button>
+            <button class="btn">Register</button>
+        </div>
+    </header>
+
+    <div class="main-content-wrapper">
+        <aside class="aside">
+            <div class="aside-menu">
+                <ul>
+                    <li>Home</li>
+                    <li>Dashboard</li>
+                    <li>Mood Tracker</li>
+                    <li>Task Manager</li>
+                    <li>Schedule Planner</li>
+                    <li>Goal</li>
+                    <li>Analysis</li>
+                    <li>Profile Settings</li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <div class="dashboard-card welcome-card">
+                Welcome, UserName
+            </div>
+            <div class="dashboard-card upcoming-task-card">
+                Upcoming Task
+            </div>
+            <div class="dashboard-card progress-bar-card">
+                Overall Progress
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: 75%;">
+                        
+                    </div>
+                </div>
+                </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; OrganizeMe</p>
+        <div class="footer-links">
+            <span>copyrights</span> | <span>Help</span>
+        </div>
+    </footer>
+    
+
+<!-- START: Simple page linking script (added by assistant) -->
+<script>
+(function(){
+  if(window.__pages_linker_installed) return;
+  window.__pages_linker_installed = true;
+
+  const map = {
+    'home': 'client1.html',
+    'dashboard': 'client3.html',
+    'mood tracker': 'client4.html',
+    'mood': 'client4.html',
+    'task manager': 'client5.html',
+    'task': 'client5.html',
+    'schedule planner': 'client6.html',
+    'schedule': 'client6.html',
+    'pomodoro': 'client7.html',
+    'timer': 'client7.html',
+    'goal': 'client8.html',
+    'analysis': 'client9.html',
+    'profile': 'client10.html',
+    'profile settings': 'client10.html',
+    'sign in': 'client02.html',
+    'signin': 'client02.html',
+    'register': 'client02.html',
+    'create account': 'client02.html'
+  };
+
+  function attach(el, href){
+    if(!el) return;
+    // do not change anchors with a real href
+    if(el.tagName.toLowerCase() === 'a'){
+      const h = el.getAttribute('href');
+      if(h && h.trim() !== '#' && !h.startsWith('javascript:')) return;
+      el.setAttribute('href', href);
+      el.style.cursor = 'pointer';
+      return;
+    }
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', function(ev){
+      ev.preventDefault && ev.preventDefault();
+      location.href = href;
+    });
+  }
+
+  // 1) elements with explicit data-link attribute
+  document.querySelectorAll('[data-link]').forEach(function(el){
+    const v = el.getAttribute('data-link');
+    if(v) attach(el, v);
+  });
+
+  // 2) aside menu list items (common in provided pages)
+  document.querySelectorAll('aside .aside-menu li, .aside-menu li, .categories-aside, .goal-nav-bar span, .task-filters span').forEach(function(li){
+    const txt = (li.textContent || li.innerText || '').trim().toLowerCase();
+    for(const k in map){
+      if(txt === k || txt.indexOf(k) !== -1){
+        attach(li, map[k]);
+        break;
+      }
+    }
+  });
+
+  // 3) header buttons / .btn / button text matching
+  document.querySelectorAll('button, .btn, .timer-button').forEach(function(btn){
+    const txt = (btn.textContent || btn.innerText || '').trim().toLowerCase();
+    for(const k in map){
+      if(txt === k || txt.indexOf(k) !== -1){
+        attach(btn, map[k]);
+        break;
+      }
+    }
+  });
+
+  // 4) all anchors by text if they are empty or '#'
+  document.querySelectorAll('a').forEach(function(a){
+    const txt = (a.textContent || a.innerText || '').trim().toLowerCase();
+    if(!txt) return;
+    for(const k in map){
+      if((txt === k || txt.indexOf(k) !== -1) ){
+        const h = a.getAttribute('href');
+        if(!h || h === '#') a.setAttribute('href', map[k]);
+        break;
+      }
+    }
+  });
+
+  // small visual hint without changing layout
+  const style = document.createElement('style');
+  style.textContent = '.aside-menu li, .btn, button, .task-card, .goal-card { cursor: pointer; }';
+  document.head && document.head.appendChild(style);
+
+})();
+</script>
+<!-- END: Simple page linking script -->
+</body>
+</html>

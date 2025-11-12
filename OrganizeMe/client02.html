@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In / Register</title>
+    <style>
+        :root {
+            --primary-color: rgb(12, 7, 0);       
+            --secondary-color: rgb(248, 170, 248); 
+            --form-bg: #fff;                     
+            --input-border: #ccc;                 
+        }
+
+        body {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        form {
+            background-color: var(--form-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); 
+            width: 90%;
+            max-width: 420px;
+            box-sizing: border-box;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 2em;
+            letter-spacing: 1px;
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 600; 
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"] {
+            padding: 12px 15px;
+            border: 1px solid var(--input-border);
+            border-radius: 6px;
+            font-size: 1em;
+            transition: border-color 0.3s ease; 
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: var(--secondary-color); 
+            box-shadow: 0 0 5px rgba(248, 170, 248, 0.7);
+        }
+
+        input[type="submit"] {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: var(--primary-color); 
+            color: var(--secondary-color); 
+            width: 100%;
+            margin-top: 30px;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: rgba(12, 7, 0, 0.9); 
+        }
+
+        input[type="submit"]:active {
+            transform: translateY(1px);
+        }
+
+        .error {
+            color: red;
+            font-size: 0.9em;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <form id="registerForm" action="#" method="POST" novalidate>
+        <h1>Sign In / Register</h1>
+        
+        <div class="form-group">
+            <label for="username">User Name:</label>
+            <input type="text" id="username" name="username" placeholder="Choose a unique username" required>
+            <span id="usernameError" class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="firstname">First Name:</label>
+            <input type="text" id="firstname" name="firstname" placeholder="Enter your first name" required>
+            <span id="firstnameError" class="error"></span>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            <span id="emailError" class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Must be at least 8 characters" required>
+            <span id="passwordError" class="error"></span>
+        </div>
+
+        <input type="submit" value="CREATE ACCOUNT">
+    </form>
+
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", function(event) {
+            // Prevent form from submitting
+            event.preventDefault();
+
+            // Get input values
+            const username = document.getElementById("username").value.trim();
+            const firstname = document.getElementById("firstname").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            // Get error spans
+            const usernameError = document.getElementById("usernameError");
+            const firstnameError = document.getElementById("firstnameError");
+            const emailError = document.getElementById("emailError");
+            const passwordError = document.getElementById("passwordError");
+
+            // Reset all error messages
+            usernameError.textContent = "";
+            firstnameError.textContent = "";
+            emailError.textContent = "";
+            passwordError.textContent = "";
+
+            let isValid = true;
+
+            // 1️⃣ Username - minimum 4 characters
+            if (username.length < 4) {
+                usernameError.textContent = "Username must be at least 4 characters long.";
+                isValid = false;
+            }
+
+            // 2️⃣ First Name - only letters allowed
+            if (!/^[A-Za-z]+$/.test(firstname)) {
+                firstnameError.textContent = "First name must contain only letters.";
+                isValid = false;
+            }
+
+            // 3️⃣ Email - basic format check
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                emailError.textContent = "Please enter a valid email address.";
+                isValid = false;
+            }
+
+            // 4️⃣ Password - at least 8 characters
+            if (password.length < 8) {
+                passwordError.textContent = "Password must be at least 8 characters long.";
+                isValid = false;
+            }
+
+            // 5️⃣ Password - must include uppercase, number, and special char
+            if (!/(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])/.test(password)) {
+                passwordError.textContent = "Password must include uppercase, number, and special character.";
+                isValid = false;
+            }
+
+            // ✅ If all validations pass
+            if (isValid) {
+                alert("Form submitted successfully!");
+                this.submit(); // optional: submit the form
+            }
+        });
+    </script>
+
+<!-- START: Simple page linking script (added by assistant) -->
+<script>
+(function(){
+  if(window.__pages_linker_installed) return;
+  window.__pages_linker_installed = true;
+
+  const map = {
+    'home': 'client1.html',
+    'dashboard': 'client3.html',
+    'mood tracker': 'client4.html',
+    'mood': 'client4.html',
+    'task manager': 'client5.html',
+    'task': 'client5.html',
+    'schedule planner': 'client6.html',
+    'schedule': 'client6.html',
+    'pomodoro': 'client7.html',
+    'timer': 'client7.html',
+    'goal': 'client8.html',
+    'analysis': 'client9.html',
+    'profile': 'client10.html',
+    'profile settings': 'client10.html',
+    'sign in': 'client02.html',
+    'signin': 'client02.html',
+    'register': 'client02.html',
+    'create account': 'client02.html'
+  };
+
+  function attach(el, href){
+    if(!el) return;
+    // do not change anchors with a real href
+    if(el.tagName.toLowerCase() === 'a'){
+      const h = el.getAttribute('href');
+      if(h && h.trim() !== '#' && !h.startsWith('javascript:')) return;
+      el.setAttribute('href', href);
+      el.style.cursor = 'pointer';
+      return;
+    }
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', function(ev){
+      ev.preventDefault && ev.preventDefault();
+      location.href = href;
+    });
+  }
+
+  // 1) elements with explicit data-link attribute
+  document.querySelectorAll('[data-link]').forEach(function(el){
+    const v = el.getAttribute('data-link');
+    if(v) attach(el, v);
+  });
+
+  // 2) aside menu list items (common in provided pages)
+  document.querySelectorAll('aside .aside-menu li, .aside-menu li, .categories-aside, .goal-nav-bar span, .task-filters span').forEach(function(li){
+    const txt = (li.textContent || li.innerText || '').trim().toLowerCase();
+    for(const k in map){
+      if(txt === k || txt.indexOf(k) !== -1){
+        attach(li, map[k]);
+        break;
+      }
+    }
+  });
+
+  // 3) header buttons / .btn / button text matching
+  document.querySelectorAll('button, .btn, .timer-button').forEach(function(btn){
+    const txt = (btn.textContent || btn.innerText || '').trim().toLowerCase();
+    for(const k in map){
+      if(txt === k || txt.indexOf(k) !== -1){
+        attach(btn, map[k]);
+        break;
+      }
+    }
+  });
+
+  // 4) all anchors by text if they are empty or '#'
+  document.querySelectorAll('a').forEach(function(a){
+    const txt = (a.textContent || a.innerText || '').trim().toLowerCase();
+    if(!txt) return;
+    for(const k in map){
+      if((txt === k || txt.indexOf(k) !== -1) ){
+        const h = a.getAttribute('href');
+        if(!h || h === '#') a.setAttribute('href', map[k]);
+        break;
+      }
+    }
+  });
+
+  // small visual hint without changing layout
+  const style = document.createElement('style');
+  style.textContent = '.aside-menu li, .btn, button, .task-card, .goal-card { cursor: pointer; }';
+  document.head && document.head.appendChild(style);
+
+})();
+</script>
+<!-- END: Simple page linking script -->
+</body>
+</html>
